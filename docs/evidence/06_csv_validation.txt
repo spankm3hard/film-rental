@@ -1,0 +1,11 @@
+Проверка выгруженного CSV средствами Python csv:
+столбцы: month_start, employee_id, display_name, bookings_count
+строк данных: 2
+значения: 2026-11-01 00:00:00 | 1 | М. Орлова | 8
+          2026-11-01 00:00:00 | 2 | И. Левин  | 6
+Порядок столбцов и значения совпадают с результатом sql/reports.sql (ОТЧЁТ 1).
+
+Содержимое data/export/report_november_2026.csv:
+month_start,employee_id,display_name,bookings_count
+2026-11-01 00:00:00,1,М. Орлова,8
+2026-11-01 00:00:00,2,И. Левин,6

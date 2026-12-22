@@ -1,0 +1,8 @@
+BEGIN
+INSERT 0 500000
+COMMIT
+ANALYZE
+ bookings_total | bookings_november_2026 
+----------------+------------------------
+         500046 |                   6199
+(1 row)

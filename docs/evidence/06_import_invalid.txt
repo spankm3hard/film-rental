@@ -1,0 +1,16 @@
+ copies_before 
+---------------
+            28
+(1 row)
+
+psql:sql/06_import_invalid.sql:16: ERROR:  insert or update on table "copies" violates foreign key constraint "copies_film_id_fkey"
+DETAIL:  Key (film_id)=(999) is not present in table "films".
+ copies_after 
+--------------
+           28
+(1 row)
+
+ rows_53_54_after 
+------------------
+                0
+(1 row)

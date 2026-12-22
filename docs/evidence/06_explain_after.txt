@@ -1,0 +1,36 @@
+EXPLAIN ANALYZE ПОСЛЕ индекса idx_bookings_booked_at:
+
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=306.39..306.51 rows=47 width=150) (actual time=1.992..1.998 rows=20 loops=1)
+   Output: e.employee_id, e.display_name, (count(*))
+   Sort Key: (count(*)) DESC, e.display_name
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=101 read=20
+   ->  HashAggregate  (cost=303.33..305.08 rows=47 width=150) (actual time=1.942..1.947 rows=20 loops=1)
+         Output: e.employee_id, e.display_name, count(*)
+         Group Key: e.employee_id
+         Filter: (count(*) >= 5)
+         Batches: 1  Memory Usage: 40kB
+         Buffers: shared hit=95 read=20
+         ->  Hash Join  (cost=13.57..271.96 rows=6274 width=142) (actual time=0.086..1.491 rows=6199 loops=1)
+               Output: e.employee_id, e.display_name
+               Inner Unique: true
+               Hash Cond: (b.employee_id = e.employee_id)
+               Buffers: shared hit=95 read=20
+               ->  Index Scan using idx_bookings_booked_at on public.bookings b  (cost=0.42..241.84 rows=6274 width=4) (actual time=0.056..0.820 rows=6199 loops=1)
+                     Output: b.booking_id, b.client_id, b.employee_id, b.booked_at
+                     Index Cond: ((b.booked_at >= '2026-11-01 00:00:00+03'::timestamp with time zone) AND (b.booked_at < '2026-12-01 00:00:00+03'::timestamp with time zone))
+                     Buffers: shared hit=94 read=20
+               ->  Hash  (cost=11.40..11.40 rows=140 width=142) (actual time=0.020..0.021 rows=20 loops=1)
+                     Output: e.employee_id, e.display_name
+                     Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on public.employees e  (cost=0.00..11.40 rows=140 width=142) (actual time=0.011..0.013 rows=20 loops=1)
+                           Output: e.employee_id, e.display_name
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=207 read=1
+ Planning Time: 4.484 ms
+ Execution Time: 2.066 ms
+(31 rows)
