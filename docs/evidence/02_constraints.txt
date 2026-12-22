@@ -1,0 +1,20 @@
+Проверка ограничений: каждая команда выполнена отдельно от seed.sql.
+
+1) Дубль email (ожидается UNIQUE clients_email_key, код psql 3):
+ERROR:  duplicate key value violates unique constraint "clients_email_key"
+DETAIL:  Key (email)=(anna.belova@example.com) already exists.
+
+2) Несуществующий экземпляр (ожидается FK booking_items_copy_id_fkey, код psql 3):
+ERROR:  insert or update on table "booking_items" violates foreign key constraint "booking_items_copy_id_fkey"
+DETAIL:  Key (copy_id)=(999999) is not present in table "copies".
+
+Состояние после двух отказов:
+  table_name   | rows 
+---------------+------
+ employees     |   20
+ clients       |   24
+ films         |   20
+ copies        |   24
+ bookings      |   46
+ booking_items |   92
+(6 rows)

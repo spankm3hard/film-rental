@@ -1,0 +1,11 @@
+Количество строк после sql/schema.sql и sql/seed.sql:
+
+  table_name   | rows 
+---------------+------
+ employees     |   20
+ clients       |   24
+ films         |   20
+ copies        |   24
+ bookings      |   46
+ booking_items |   92
+(6 rows)
