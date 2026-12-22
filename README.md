@@ -443,8 +443,21 @@ film-rental/
 └── README.md
 ```
 
-## Git и материалы PR
+## Git и ссылки на Pull Request
 
-Проект опубликован в публичном репозитории [spankm3hard/film-rental](https://github.com/spankm3hard/film-rental): ветки `main` и `dev`, восемь тегов `dz-1`…`dz-8`. GitHub Pages собирает статическую страницу из `main`: [spankm3hard.github.io/film-rental](https://spankm3hard.github.io/film-rental/).
+Проект опубликован в публичном репозитории [spankm3hard/film-rental](https://github.com/spankm3hard/film-rental). GitHub Pages собирает статическую страницу из `main`: [spankm3hard.github.io/film-rental](https://spankm3hard.github.io/film-rental/).
 
-Для каждой домашней работы подготовлено отдельное описание PR с заголовком, путями, порядком проверки и ожидаемыми результатами — [docs/pr](docs/pr). Локальная история коммитов и хеши описаны в [docs/git-history.md](docs/git-history.md): в ней восемь рабочих коммитов и восемь merge-коммитов «Merge PR #N». На GitHub отправлена эта итоговая история с тегами; отдельные страницы Pull Request на GitHub не создавались, поэтому в качестве ссылок на работы используйте теги и описания из `docs/pr`.
+Каждая домашняя работа сдана отдельным настоящим Pull Request из `dev` в `main` и смержена merge-коммитом. Ветка `dev` сохранена и после каждого слияния подтянута к `main`. Восемь merge-коммитов и теги `dz-1`…`dz-8` доступны в истории репозитория.
+
+| ДЗ | Pull Request | Что вошло | Тег |
+|---:|---|---|---|
+| 1 | [#1 — Придумал сервис «Кадр» и спроектировал БД](https://github.com/spankm3hard/film-rental/pull/1) | README: сотрудник, сценарий, правила, модель, ER | `dz-1` |
+| 2 | [#2 — Создал таблицы и наполнил базу «Кадр»](https://github.com/spankm3hard/film-rental/pull/2) | `sql/schema.sql`, `sql/seed.sql`, генератор, проверки ограничений | `dz-2` |
+| 3 | [#3 — Список, поиск и карточка брони](https://github.com/spankm3hard/film-rental/pull/3) | `sql/queries.sql` и результаты трёх запросов | `dz-3` |
+| 4 | [#4 — Три SQL-отчёта и работа с датами](https://github.com/spankm3hard/film-rental/pull/4) | `sql/reports.sql`, контроль границ, HAVING, средней и ленты | `dz-4` |
+| 5 | [#5 — Связанная операция в транзакции](https://github.com/spankm3hard/film-rental/pull/5) | `sql/05_booking_commit.sql`, `sql/05_booking_rollback.sql` | `dz-5` |
+| 6 | [#6 — Импорт CSV, экспорт отчёта и индекс](https://github.com/spankm3hard/film-rental/pull/6) | CSV, `sql/06_*`, `EXPLAIN ANALYZE` до и после | `dz-6` |
+| 7 | [#7 — Сверстал страницу сервиса «Кадр»](https://github.com/spankm3hard/film-rental/pull/7) | адаптивные `index.html` и `styles.css`, статический снимок страницы | `dz-7` |
+| 8 | [#8 — Оформление брони на JavaScript](https://github.com/spankm3hard/film-rental/pull/8) | `js/data.js`, `js/app.js`, тесты, финальные материалы | `dz-8` |
+
+Описания PR сохранены в [docs/pr](docs/pr), фактические хеши коммитов и порядок слияния — в [docs/git-history.md](docs/git-history.md). Все PR имеют состояние **Merged**; проверка опубликованной страницы после пересборки — в [docs/evidence/09_published_site.txt](docs/evidence/09_published_site.txt).
