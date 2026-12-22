@@ -1,0 +1,3 @@
+copy_id,film_id,media_type,rental_price,condition,received_on
+53,8,Blu-ray,270.00,отличное,2026-12-10
+54,999,DVD,200.00,хорошее,2026-12-10

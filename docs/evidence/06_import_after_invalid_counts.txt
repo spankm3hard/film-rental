@@ -1,0 +1,4 @@
+ copies_after_bad_import 
+-------------------------
+                      28
+(1 row)
