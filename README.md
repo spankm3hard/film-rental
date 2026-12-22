@@ -4,6 +4,8 @@
 
 Приёмщик **М. Орлова** находит в каталоге нужные экземпляры, проверяет их статус, выбирает клиента и оформляет бронь сразу на несколько дисков. В браузере операция создаёт **две связанные записи**: шапку брони и по одной позиции на каждый выбранный диск. Интерфейс сразу показывает результат, обновляет статусы и показатели, а при нарушении правил объясняет причину и ничего не меняет.
 
+**Опубликовано:** [github.com/spankm3hard/film-rental](https://github.com/spankm3hard/film-rental) · **Открыть рабочую страницу:** [spankm3hard.github.io/film-rental](https://spankm3hard.github.io/film-rental/)
+
 ![Рабочее место приёмщика на компьютере](docs/screenshots/desktop.png)
 
 > Все имена, телефоны, email, названия фильмов, режиссёры и события вымышлены. Проект учебный; интерфейс не подключается к PostgreSQL и меняет только тестовые массивы браузера.
@@ -396,6 +398,7 @@ erDiagram
 | Индекс | `EXPLAIN (ANALYZE, BUFFERS)` до/после на 500 046 броней | Seq Scan 24.521 ms → Index Scan 2.066 ms; условие периода то же |
 | JS-логика | `node tests/app.test.cjs` | **9 из 9** тестов |
 | Браузер | Chrome через Playwright: file://, desktop 1440×1000, tablet 768×1024, mobile 390×844 | **139 проверок пройдено**, 0 ошибок JS; оба сценария, поиск, фильтр, сброс, localStorage, перезагрузка, вёрстка |
+| Публикация | GitHub API, HTTP-запросы и Chrome по HTTPS | репозиторий public, Pages `built`, live-страница: 28 карточек, отчёт 8/6, 0 ошибок JS — [журнал](docs/evidence/09_published_site.txt) |
 
 Основные журналы: [счётчики](docs/evidence/02_counts.txt), [ограничения](docs/evidence/02_constraints.txt), [запросы](docs/evidence/03_queries.txt), [отчёты](docs/evidence/04_reports.txt), [успешная транзакция](docs/evidence/05_commit.txt), [откат](docs/evidence/05_rollback.txt), [CSV](docs/evidence/06_csv_validation.txt), [план до](docs/evidence/06_explain_before.txt), [план после](docs/evidence/06_explain_after.txt), [9 unit-тестов](docs/evidence/08_js_unit_tests.txt), [139 браузерных проверок](docs/evidence/08_browser_checks.txt).
 
@@ -442,6 +445,6 @@ film-rental/
 
 ## Git и материалы PR
 
-Проект ведётся в одном репозитории `film-rental`: основная ветка `main`, рабочая `dev`. Для каждой домашней работы подготовлено отдельное описание PR с заголовком, путями, порядком проверки и ожидаемыми результатами — [docs/pr](docs/pr). Локальная история коммитов и хеши описаны в [docs/git-history.md](docs/git-history.md).
+Проект опубликован в публичном репозитории [spankm3hard/film-rental](https://github.com/spankm3hard/film-rental): ветки `main` и `dev`, восемь тегов `dz-1`…`dz-8`. GitHub Pages собирает статическую страницу из `main`: [spankm3hard.github.io/film-rental](https://spankm3hard.github.io/film-rental/).
 
-Если репозиторий ещё не опубликован, опубликуйте его как **public** (чтобы преподаватель открыл ссылки без приглашения), сохраните ветку `dev` и откройте PR из `dev` в `main` по описаниям из `docs/pr`. После публикации в README нужно добавить ссылку на GitHub.
+Для каждой домашней работы подготовлено отдельное описание PR с заголовком, путями, порядком проверки и ожидаемыми результатами — [docs/pr](docs/pr). Локальная история коммитов и хеши описаны в [docs/git-history.md](docs/git-history.md): в ней восемь рабочих коммитов и восемь merge-коммитов «Merge PR #N». На GitHub отправлена эта итоговая история с тегами; отдельные страницы Pull Request на GitHub не создавались, поэтому в качестве ссылок на работы используйте теги и описания из `docs/pr`.
