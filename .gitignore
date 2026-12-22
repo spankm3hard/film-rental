@@ -1,0 +1,7 @@
+# Служебные и временные файлы
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
