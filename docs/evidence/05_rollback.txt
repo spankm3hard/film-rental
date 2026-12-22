@@ -1,0 +1,44 @@
+ copy_id |     title      | status_before 
+---------+----------------+---------------
+      17 | Северный ветер | Занят
+      22 | Город на воде  | Занят
+      31 | Тихая бухта    | Свободен
+(3 rows)
+
+ bookings_before 
+-----------------
+              47
+(1 row)
+
+BEGIN
+ booking_id | client_id | employee_id |       booked_at        
+------------+-----------+-------------+------------------------
+        105 |         2 |           1 | 2026-12-21 10:05:00+03
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ booking_id | client_name  | copy_id |    title    | item_status 
+------------+--------------+---------+-------------+-------------
+        105 | Борис Аверин |      31 | Тихая бухта | В брони
+(1 row)
+
+psql:sql/05_booking_rollback.sql:78: ERROR:  insert or update on table "booking_items" violates foreign key constraint "booking_items_copy_id_fkey"
+DETAIL:  Key (copy_id)=(999999) is not present in table "copies".
+ROLLBACK
+ bookings_after | booking_105_after | booking_105_items_after 
+----------------+-------------------+-------------------------
+             47 |                 0 |                       0
+(1 row)
+
+ copy_id |     title      | status_after 
+---------+----------------+--------------
+      17 | Северный ветер | Занят
+      22 | Город на воде  | Занят
+      31 | Тихая бухта    | Свободен
+(3 rows)
+
+ booking_id | client_name | items_count 
+------------+-------------+-------------
+        104 | Анна Белова |           2
+(1 row)
